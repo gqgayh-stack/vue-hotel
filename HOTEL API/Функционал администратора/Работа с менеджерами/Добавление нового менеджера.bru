@@ -1,0 +1,24 @@
+meta {
+  name: Добавление нового менеджера
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/api/user
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:multipart-form {
+  name: TestName_11
+  surname: TestSurName_11
+  patronymic: TestPatronymic_01
+  login: TestLogin_11
+  password: TestPassword_01
+  photo_file: @file({{photo_file_path}})
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Сведения о стоимости проживания по датам
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/api/calculation
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "arr_date": "2025-03-06",
+    "dep_date": "2025-03-20",
+    "room_category_id": 1
+  }
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Аутентификация администрация
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/api/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "login": "admin",
+    "password": "admin"
+  }
+}

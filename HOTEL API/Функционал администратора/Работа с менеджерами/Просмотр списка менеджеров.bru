@@ -1,0 +1,15 @@
+meta {
+  name: Просмотр списка менеджеров
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/api/user
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}

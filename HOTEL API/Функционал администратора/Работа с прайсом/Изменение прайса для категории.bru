@@ -1,0 +1,25 @@
+meta {
+  name: Изменение прайса для категории
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{host}}/api/price/37
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+    "value": "1700"
+  }
+}

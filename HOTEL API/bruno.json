@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "HOTEL API",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

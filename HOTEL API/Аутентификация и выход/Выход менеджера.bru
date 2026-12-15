@@ -1,0 +1,15 @@
+meta {
+  name: Выход менеджера
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{host}}/api/logout
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{manager_token}}
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Выход администратора
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/api/logout
+  body: none
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}

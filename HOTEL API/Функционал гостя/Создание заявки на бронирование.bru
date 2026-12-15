@@ -1,0 +1,45 @@
+meta {
+  name: Создание заявки на бронирование
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}/api/booking
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "arr_date": "2025-03-05",
+    "dep_date": "2025-03-20",
+    "room_category_id": 2,
+    "email": "admin@admin.ru",
+    "phone": "+7927175510",
+    "city": "Москва",
+    "guests": [
+      {
+        "name": "TestCase1_first_name",
+        "surname": "TestCase1_last_name",
+        "patronymic": "TestCase1_patronymic",
+        "birthday": "1990-02-20",
+        "gender": "м",
+        "document_type_id": "1",
+        "document_number": ""
+      },
+      {
+        "name": "TestCase2_first_name",
+        "surname": "TestCase2_last_name",
+        "birthday": "1992-09-22",
+        "gender": "ж",
+        "document_type_id": "1",
+        "document_number": "9922335577"
+      }
+    ]
+  }
+}

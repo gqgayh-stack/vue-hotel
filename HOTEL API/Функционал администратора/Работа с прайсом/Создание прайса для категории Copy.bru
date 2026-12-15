@@ -1,0 +1,27 @@
+meta {
+  name: Создание прайса для категории Copy
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/api/price
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+    "room_category_id": "1",
+    "value": "1000",
+    "start_date": "2021-12-05"
+  }
+}

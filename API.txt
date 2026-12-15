@@ -1,0 +1,148 @@
+HOTEL API — Документация
+========================
+
+Базовый URL: задаётся в src/apiConfig.js (по умолчанию http://10.74.10.10/api, переопределяется через VITE_API_BASE_URL).
+
+Общие правила:
+- Формат: JSON (Accept: application/json, Content-Type: application/json), кроме добавления менеджера (multipart/form-data).
+- Авторизация: заголовок Authorization: Bearer <user_token>
+- Хранение токена: localStorage (hotel_session_token, hotel_session_role, hotel_session_login)
+- Формат ошибок:
+  { "error": { "code": 401, "message": "Authentication failed" } }
+  Примечание: на некоторых эндпоинтах (например, GET /api/user для менеджера) сервер может вернуть HTTP 200 с полем error (code 403).
+
+------------------------------------------------------------
+1. АУТЕНТИФИКАЦИЯ И ВЫХОД
+------------------------------------------------------------
+
+POST /api/login (без авторизации)
+Вход администратора или менеджера.
+Тело запроса:
+{
+  "login": "admin",
+  "password": "admin"
+}
+(Тестовые логины из коллекции: admin / admin, manager / manager)
+Ответ 200 OK:
+{
+  "data": {
+    "user_token": "SBKNuGFSwqooRU1WE5kcQH9DLhxxGWDH"
+  }
+}
+
+GET /api/logout (Bearer)
+Выход из системы.
+Ответ 200 OK:
+{
+  "data": {
+    "message": "logout"
+  }
+}
+
+------------------------------------------------------------
+2. ФУНКЦИОНАЛ ГОСТЯ (без авторизации)
+------------------------------------------------------------
+
+GET /api/category
+Список категорий номеров (id, code, name, guests, square, photo, description и др.).
+
+GET /api/category/{id}
+Подробная информация об одной категории номеров, включая service_icons.
+
+POST /api/calculation
+Расчёт стоимости проживания по датам.
+Тело запроса:
+{
+  "arr_date": "2025-03-06",
+  "dep_date": "2025-03-20",
+  "room_category_id": 1
+}
+Ответ: массив по каждому дню проживания с полями value (цена за сутки) и available_rooms (свободных номеров).
+
+POST /api/booking
+Создание заявки на бронирование.
+Тело запроса:
+{
+  "arr_date": "2025-03-05",
+  "dep_date": "2025-03-20",
+  "room_category_id": 2,
+  "email": "admin@admin.ru",
+  "phone": "+7927175510",
+  "city": "Москва",
+  "guests": [
+    {
+      "name": "Иван",
+      "surname": "Иванов",
+      "patronymic": "Иванович",
+      "birthday": "1990-02-20",
+      "gender": "м",
+      "document_type_id": "1",
+      "document_number": "9922335577"
+    }
+  ]
+}
+Ответ: созданная заявка с кодом code.
+
+GET /api/booking/{code}
+Просмотр заявки по коду (категория, даты, статус, контакты, список гостей).
+
+------------------------------------------------------------
+3. ФУНКЦИОНАЛ МЕНЕДЖЕРА (Bearer, роль manager / admin)
+------------------------------------------------------------
+
+GET /api/booking
+Просмотр всех заявок на бронирование (id, code, status, arr_date, dep_date, room_category).
+
+PATCH /api/booking/{id}
+Изменение статуса заявки.
+Тело запроса:
+{
+  "booking_status_id": "2"
+}
+Коды статусов (booking_status_id):
+  1 — Ожидание
+  2 — Согласована
+  3 — Отклонена
+
+------------------------------------------------------------
+4. ФУНКЦИОНАЛ АДМИНИСТРАТОРА (Bearer, роль admin)
+------------------------------------------------------------
+
+--- Менеджеры ---
+
+GET /api/user
+Список менеджеров (id, name, surname, patronymic, login, photo_file, status).
+
+POST /api/user (multipart/form-data)
+Добавление нового менеджера.
+Поля формы:
+  name       — имя
+  surname    — фамилия
+  patronymic — отчество
+  login      — логин
+  password   — пароль
+  photo_file — файл фотографии
+
+GET /api/user/{id}/to-dismiss
+Увольнение менеджера.
+
+--- Прайсы ---
+
+GET /api/price
+Просмотр списка прайсов.
+
+POST /api/price
+Создание прайса для категории.
+Тело запроса:
+{
+  "room_category_id": "1",
+  "value": "1000",
+  "start_date": "2021-12-05"
+}
+
+PATCH /api/price/{id}
+Изменение цены в прайсе.
+Тело запроса:
+{
+  "value": "1700"
+}

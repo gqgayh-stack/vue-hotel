@@ -1,0 +1,19 @@
+meta {
+  name: Увольнение менеджера
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/api/user/6/to-dismiss
+  body: none
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
