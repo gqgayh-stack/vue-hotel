@@ -1,7 +1,7 @@
 <script>
 import RoomPhoto from '../components/RoomPhoto.vue'
 import { guestData } from '../guestData'
-import { guestConnection, guestRequest } from '../guestApi'
+import { guestRequest } from '../guestApi'
 
 function createGuest() {
   return {
@@ -20,7 +20,6 @@ export default {
   data() {
     return {
       guestData,
-      guestConnection,
       submissionUnconfirmed: false,
       categories: [],
       loading: true,
@@ -66,7 +65,7 @@ export default {
       this.error = ''
       if (!this.submitted) this.quote = null
       try {
-        this.categories = await guestRequest('/category', undefined, this.guestConnection)
+        this.categories = await guestRequest('/category')
       } catch (error) {
         this.error = error.message
       } finally {
@@ -96,14 +95,13 @@ export default {
       const key = this.quoteKey
       const nights = this.nights
       try {
-        const days = await guestRequest('/calculation', this.bookingDates(), this.guestConnection)
+        const days = await guestRequest('/calculation', this.bookingDates())
         if (!Array.isArray(days) || days.length !== nights ||
             days.some(day => day.value == null || !Number.isFinite(Number(day.value)))) {
           throw new Error('Сервер не вернул стоимость на все выбранные даты.')
         }
         this.quote = {
           key,
-          local: days[0]?.local === true,
           available: days.every(day => Number(day.available_rooms) > 0),
           availableRooms: Math.min(...days.map(day => Number(day.available_rooms) || 0)),
           total: days.reduce((sum, day) => sum + Number(day.value), 0),
@@ -154,7 +152,7 @@ export default {
           phone: this.phone,
           city: this.city,
           guests: this.guests,
-        }, this.guestConnection, this.quote.local)
+        })
         this.code = booking.code ?? booking.booking_code ?? booking.booking?.code ?? ''
         this.submitted = true
       } catch (error) {
@@ -175,15 +173,6 @@ export default {
         <h2>Заявка на бронирование номера</h2>
       </div>
 
-      <div v-if="guestConnection.local" class="alert alert-warning">
-        <p class="mb-2" role="status">
-          Сервер не ответил. Цены и наличие учебные. Локальные заявки доступны до перезагрузки страницы.
-        </p>
-        <button type="button" class="btn btn-sm btn-outline-dark"
-                :disabled="loading || sending || calculating || submissionUnconfirmed" @click="loadCategories">
-          Проверить подключение
-        </button>
-      </div>
       <p v-if="loading" role="status">Загружаем категории номеров…</p>
       <p v-if="error" class="alert alert-danger" role="alert">{{ error }}</p>
       <button v-if="!loading && !categories.length" type="button" class="btn btn-outline-primary"
@@ -191,7 +180,7 @@ export default {
 
       <div v-if="submitted" class="alert alert-success" role="status">
         <template v-if="code">
-          {{ quote.local ? 'Локальная заявка создана.' : 'Заявка отправлена.' }} Код <strong>{{ code }}</strong>.
+          Заявка отправлена. Код <strong>{{ code }}</strong>.
           <RouterLink :to="{ name: 'booking', query: { code } }" class="alert-link">Открыть заявку</RouterLink>
         </template>
         <template v-else>Сервер принял заявку. Код заявки отсутствует в ответе.</template>
@@ -402,7 +391,7 @@ export default {
           </div>
           <button type="submit" class="btn btn-success mt-4"
                   :disabled="submissionUnconfirmed || !datesValid || !category || !quote?.available || quote.key !== quoteKey || calculating">
-            {{ sending ? 'Отправляем…' : quote?.local ? 'Создать локальную заявку' : 'Бронировать' }}
+            {{ sending ? 'Отправляем…' : 'Бронировать' }}
           </button>
         </fieldset>
       </form>

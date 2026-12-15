@@ -1,16 +1,16 @@
 <script>
 import RoomPhoto from '../components/RoomPhoto.vue'
 import { guestData } from '../guestData'
-import { guestConnection, guestRequest } from '../guestApi'
+import { guestRequest } from '../guestApi'
 
 export default {
   components: { RoomPhoto },
   data() {
-    return { guestConnection, category: null, error: '', loading: true }
+    return { category: null, error: '', loading: true }
   },
   async mounted() {
     try {
-      this.category = await guestRequest('/category/' + guestData.categoryId, undefined, this.guestConnection)
+      this.category = await guestRequest('/category/' + guestData.categoryId)
     } catch (error) {
       this.error = error.message
     } finally {
@@ -58,8 +58,7 @@ export default {
             </div>
           </div>
           <hr>
-          <p v-if="category.local" class="mt-3">Категория из локального каталога.</p>
-          <p v-else-if="category.description" class="mt-3">{{ category.description }}</p>
+          <p v-if="category.description" class="mt-3">{{ category.description }}</p>
           <div v-if="category.service_icons?.length" class="border bg-light">
             <div v-for="service in category.service_icons" :key="service.id" class="m-3">
               <img v-if="service.icon || service.photo" :src="service.icon || service.photo"

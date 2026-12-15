@@ -60,7 +60,7 @@ const router = createRouter({
       path: '/admin/booking',
       name: 'admin-booking',
       component: BookingView,
-      props: { editable: true },
+      props: (route) => ({ editable: true, id: typeof route.query.id === 'string' ? route.query.id : '' }),
       meta: { title: 'Редактирование заявки', requiresSession: true },
     },
     {

@@ -63,11 +63,6 @@ async function detectRole(token) {
   return 'manager'
 }
 
-const LOCAL_ACCOUNTS = {
-  admin: { password: 'admin', role: 'admin', token: 'local-admin-token' },
-  manager: { password: 'manager', role: 'manager', token: 'local-manager-token' },
-}
-
 export function isLocalSession() {
   return session.token.startsWith('local-')
 }
@@ -82,15 +77,10 @@ export async function signIn(login, password) {
       signal: AbortSignal.timeout(3500),
     })
   } catch (error) {
-    const account = LOCAL_ACCOUNTS[login]
-    if (account && account.password === password) {
-      setSession({ token: account.token, role: account.role, login })
-      return { token: account.token, role: account.role, login, local: true }
+    if (error?.name === 'TimeoutError' || error?.name === 'AbortError') {
+      throw new Error('Сервер не ответил на запрос входа.')
     }
-    if (account || login) {
-      throw new Error('Сервер недоступен. Для локального входа используйте admin / admin или manager / manager.')
-    }
-    throw error
+    throw new Error('Не удалось подключиться к серверу входа.')
   }
 
   const data = await response.json().catch(() => null)
