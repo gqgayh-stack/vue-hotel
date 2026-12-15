@@ -1,12 +1,20 @@
 <script>
 import GuestSearch from './GuestSearch.vue'
-import { session, signOut } from '../session'
+import { session, onSessionChange, signOut } from '../session'
 
 export default {
   components: { GuestSearch },
   props: { home: Boolean },
   data() {
-    return { session, logoutError: '' }
+    return {
+      session: { ...session },
+      logoutError: '',
+    }
+  },
+  mounted() {
+    onSessionChange((next) => {
+      this.session = next
+    })
   },
   methods: {
     searchBooking(code) {

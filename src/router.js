@@ -1,5 +1,14 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import { session } from './session'
+import HomeView from './views/HomeView.vue'
+import LoginView from './views/LoginView.vue'
+import AddBookingView from './views/AddBookingView.vue'
+import CategoryView from './views/CategoryView.vue'
+import GuestBookingView from './views/GuestBookingView.vue'
+import ManageView from './views/ManageView.vue'
+import BookingView from './views/BookingView.vue'
+import AddManagerView from './views/AddManagerView.vue'
+import AddPriceView from './views/AddPriceView.vue'
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -8,35 +17,35 @@ const router = createRouter({
       path: '/',
       alias: '/index.html',
       name: 'home',
-      component: () => import('./views/HomeView.vue'),
+      component: HomeView,
       meta: { title: 'HOTEL' },
     },
     {
       path: '/login',
       alias: '/login.html',
       name: 'login',
-      component: () => import('./views/LoginView.vue'),
+      component: LoginView,
       meta: { title: 'Вход' },
     },
     {
       path: '/add-booking',
       alias: '/addBooking.html',
       name: 'add-booking',
-      component: () => import('./views/AddBookingView.vue'),
+      component: AddBookingView,
       meta: { title: 'Заявка на бронирование номера' },
     },
     {
       path: '/category',
       alias: '/category.html',
       name: 'category',
-      component: () => import('./views/CategoryView.vue'),
+      component: CategoryView,
       meta: { title: 'Категория номера' },
     },
     {
       path: '/booking',
       alias: '/booking.html',
       name: 'booking',
-      component: () => import('./views/GuestBookingView.vue'),
+      component: GuestBookingView,
       props: (route) => ({ code: typeof route.query.code === 'string' ? route.query.code : '' }),
       meta: { title: 'Бронирование' },
     },
@@ -44,13 +53,13 @@ const router = createRouter({
       path: '/admin',
       alias: ['/manage', '/manage.html'],
       name: 'manage',
-      component: () => import('./views/ManageView.vue'),
+      component: ManageView,
       meta: { title: 'Управление отелем', requiresSession: true },
     },
     {
       path: '/admin/booking',
       name: 'admin-booking',
-      component: () => import('./views/BookingView.vue'),
+      component: BookingView,
       props: { editable: true },
       meta: { title: 'Редактирование заявки', requiresSession: true },
     },
@@ -58,14 +67,14 @@ const router = createRouter({
       path: '/admin/add-manager',
       alias: ['/add-manager', '/addManager.html'],
       name: 'add-manager',
-      component: () => import('./views/AddManagerView.vue'),
+      component: AddManagerView,
       meta: { title: 'Добавление менеджера', requiresSession: true, requiresAdmin: true },
     },
     {
       path: '/admin/add-price',
       alias: ['/add-price', '/addPrice.html'],
       name: 'add-price',
-      component: () => import('./views/AddPriceView.vue'),
+      component: AddPriceView,
       meta: { title: 'Добавление прайса', requiresSession: true, requiresAdmin: true },
     },
   ],

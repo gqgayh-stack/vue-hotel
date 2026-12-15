@@ -1,4 +1,3 @@
-import { reactive } from 'vue'
 import { apiBase } from './apiConfig'
 
 const STORAGE_KEYS = {
@@ -24,11 +23,17 @@ function writeStorage(key, value) {
   }
 }
 
-export const session = reactive({
+export const session = {
   token: readStorage(STORAGE_KEYS.token),
   role: readStorage(STORAGE_KEYS.role),
   login: readStorage(STORAGE_KEYS.login),
-})
+}
+
+const listeners = []
+
+export function onSessionChange(callback) {
+  listeners.push(callback)
+}
 
 export function setSession({ token, role = '', login = '' }) {
   session.token = token
@@ -37,6 +42,7 @@ export function setSession({ token, role = '', login = '' }) {
   writeStorage(STORAGE_KEYS.token, token)
   writeStorage(STORAGE_KEYS.role, role)
   writeStorage(STORAGE_KEYS.login, login)
+  listeners.forEach((callback) => callback({ ...session }))
 }
 
 export function clearSession() {

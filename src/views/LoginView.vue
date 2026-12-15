@@ -1,12 +1,9 @@
 <script>
-import { session, signIn } from '../session'
+import { signIn } from '../session'
 
 export default {
   data() {
-    return { session, login: '', password: '', error: '', pending: false, leaving: false }
-  },
-  beforeRouteLeave() {
-    this.leaving = true
+    return { login: '', password: '', error: '', pending: false }
   },
   methods: {
     async submitLogin() {
@@ -16,8 +13,9 @@ export default {
 
       try {
         await signIn(this.login.trim(), this.password)
-        if (this.leaving) return
-        await this.$router.replace({ name: 'manage' })
+        if (this.$route.name === 'login') {
+          await this.$router.replace({ name: 'manage' })
+        }
       } catch (error) {
         this.error = error instanceof TypeError || error?.name === 'TimeoutError' || error?.name === 'AbortError'
           ? 'Не удалось подключиться к серверу.'

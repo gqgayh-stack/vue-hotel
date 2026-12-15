@@ -1,9 +1,14 @@
 <script>
-import { session } from '../session'
+import { session, onSessionChange } from '../session'
 
 export default {
   data() {
-    return { session }
+    return { session: { ...session } }
+  },
+  mounted() {
+    onSessionChange((next) => {
+      this.session = next
+    })
   },
   computed: {
     isAdmin() {
